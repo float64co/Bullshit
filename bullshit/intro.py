@@ -73,11 +73,11 @@ def run_intro(scr, pal: Palette | None = None) -> None:
     pastel = [pal(c, b) for c, b in ((218, curses.COLOR_MAGENTA), (216, curses.COLOR_YELLOW),
                                      (157, curses.COLOR_GREEN), (117, curses.COLOR_CYAN),
                                      (183, curses.COLOR_MAGENTA), (229, curses.COLOR_YELLOW))]
-    grad = [pal(c, curses.COLOR_MAGENTA if i < 3 else curses.COLOR_CYAN)
-            for i, c in enumerate((213, 177, 141, 105, 75, 45))]
+    grad = [pal(c, curses.COLOR_YELLOW if i < 3 else curses.COLOR_GREEN)
+            for i, c in enumerate((208, 214, 220, 190, 154, 118))]
     white = pal(231) | curses.A_BOLD
     dim = pal(244) | curses.A_DIM
-    glitch_cols = [pal(c, curses.COLOR_MAGENTA) for c in (201, 51, 231, 196)]
+    glitch_cols = [pal(c, curses.COLOR_YELLOW) for c in (208, 226, 118, 231)]
 
     h, w = scr.getmaxyx()
     big = w >= BW + 2 and h >= 14
