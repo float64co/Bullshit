@@ -5,7 +5,8 @@
 The bluffing card game, with CPU opponents.
 
     python -m bullshit                 # curses UI with animated intro, you + 3 CPUs
-    python -m bullshit -n 7            # 7 CPUs (2 decks kick in above 6 players)
+    python -m bullshit -n 7            # 7 CPUs 
+    python -m bullshit -d 2            # shuffle 2 decks together (default is always 1)
     python -m bullshit -u cli          # plain text interface
     python -m bullshit --watch -n 4    # spectate CPUs only
     python -m bullshit --no-intro --fast --seed 42

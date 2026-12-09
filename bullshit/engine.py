@@ -76,7 +76,7 @@ class Game:
         n = len(names)
         if n < 2:
             raise ValueError("need at least two players")
-        self.decks = decks or (1 if n <= 6 else 2)
+        self.decks = decks or 1
         self.players = [Player(i, nm, human=(i == human_index)) for i, nm in enumerate(names)]
         if bot_factory:
             for p in self.players:
