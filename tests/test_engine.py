@@ -214,3 +214,39 @@ def test_bot_play_is_legal_everywhere():
             assert 1 <= len(cards) <= g.max_play
             g.play(cards)
             g.advance()
+
+
+def _nines(hand_size, **kw):
+    g = Game(["a", "b"], humans=(), rng=random.Random(1), five_nines=True, start_rank=8,
+             bot_factory=make_factory("normal"), **kw)
+    g.current.hand = g.current.hand[:hand_size]
+    return g
+
+
+def test_five_nines_short_hand_any_count_is_free():
+    for k in (1, 2, 3, 4):
+        g = _nines(4)
+        assert g.free_turn and g.max_play == 4
+        play = g.play(g.current.hand[:k])
+        assert play.free, k
+
+
+def test_five_nines_exactly_five_cards_in_hand():
+    g = _nines(5)
+    assert g.max_play == 5
+    assert not g.play(g.current.hand[:4]).free   # fewer than five from a full hand: normal claim
+    g = _nines(5)
+    assert g.play(g.current.hand[:5]).free
+
+
+def test_five_nines_last_cards_win_uncalled():
+    g = _nines(3)
+    cards = list(g.current.hand)
+    play = g.play(cards)
+    assert play.free and g.check_winner() is g.players[0]
+
+
+def test_five_nines_off_short_hand_is_normal():
+    g = Game(["a", "b"], humans=(), rng=random.Random(1), five_nines=False, start_rank=8)
+    g.current.hand = g.current.hand[:3]
+    assert not g.play(g.current.hand[:2]).free

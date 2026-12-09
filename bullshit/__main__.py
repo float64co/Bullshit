@@ -26,14 +26,14 @@ def build_parser():
                    help="rank claimed on the first turn: " + " ".join(RANKS) + " (default A)")
     r.add_argument("--five-nines", action="store_true",
                    help="house rule: on a 9s turn, play any 5 cards and nobody may call")
-    r.add_argument("--call-time", type=float, default=2.0, metavar="SECS",
-                   help="seconds you get to call bullshit in the curses UI (min 1.5; 0 = manual stepping)")
+    r.add_argument("--call-time", type=float, default=None, metavar="SECS",
+                   help="seconds you get to call bullshit in the curses UI (min 1.5); implies --timed")
     u = ap.add_argument_group("interface")
     u.add_argument("-u", "--ui", choices=["tui", "cli"], help="interface (default: tui if on a terminal)")
     u.add_argument("--no-intro", action="store_true", help="skip the animated intro")
     u.add_argument("--fast", action="store_true", help="shorten animation delays")
-    u.add_argument("--manual", action="store_true",
-                   help="start with manual stepping (decide on every CPU play; toggle with m)")
+    u.add_argument("--timed", action="store_true",
+                   help="start with a timed call window (default 2s) instead of manual stepping; toggle with m")
     u.add_argument("--no-mouse", action="store_true", help="don't capture the mouse in the curses UI")
     u.add_argument("--theme", choices=["default", "light", "mono"], default="default",
                    help="colour theme for the curses UI")
@@ -56,8 +56,10 @@ def main(argv=None):
 
     if a.start_rank not in RANKS:
         ap.error("--start-rank must be one of " + " ".join(RANKS))
-    if a.call_time and a.call_time < 1.5:
+    if a.call_time is not None and 0 < a.call_time < 1.5:
         ap.error("--call-time must be at least 1.5 seconds (or 0 for manual stepping)")
+    timed = a.timed or bool(a.call_time)
+    manual = not timed
     if not 1 <= a.decks <= 4:
         ap.error("--decks must be 1-4")
     if not 0 <= a.jokers <= 8:
@@ -100,7 +102,7 @@ def main(argv=None):
             intro.set_theme("mono" if a.no_color else a.theme)
             from .tui import play_tui
             winner = play_tui(make_game, 0.3 if a.fast else 1.0, not a.no_intro,
-                              a.manual, a.call_time, not a.no_mouse, [stats])
+                              manual, a.call_time or 2.0, not a.no_mouse, [stats])
             print(f"{winner.name} won!" if winner else "")
         else:
             from . import cli

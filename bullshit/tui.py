@@ -430,8 +430,11 @@ class TUI:
         try:
             while True:
                 mx = game.max_play
-                self.prompt = (f"FREE 9s! Play exactly 5 of ANY cards (uncallable), or 1-{MAX_PLAY} as normal "
-                               f"[{len(self.selected)} selected]" if mx > MAX_PLAY else
+                few = len(me.hand) < 5
+                self.prompt = (f"FREE 9s! Play any of your {len(me.hand)} card(s) — uncallable "
+                               f"[{len(self.selected)} selected]" if game.free_turn and few else
+                               f"FREE 9s! Play exactly 5 of ANY cards (uncallable), or 1-{MAX_PLAY} as normal "
+                               f"[{len(self.selected)} selected]" if game.free_turn else
                                f"Your turn! Claim your {len(self.selected)} selected card(s) as {rank}s (max {MAX_PLAY})")
                 self.draw()
                 k = self.key()
@@ -549,8 +552,9 @@ class TUI:
 
     def on_free(self, game, play):
         p = play.player
-        self.say(f"{p.name} {vb(p, 'dump')} 5 cards — five-9s rule, no calls!  ({len(p.hand)} left)", self.c_name)
-        self.overlay = [("FIVE 9s RULE", self.c_name), (f"{p.name} {vb(p, 'dump')} 5 cards", self.c_text),
+        n = len(play.cards)
+        self.say(f"{p.name} {vb(p, 'dump')} {n} card{'s' if n != 1 else ''} — five-9s rule, no calls!  ({len(p.hand)} left)", self.c_name)
+        self.overlay = [("FIVE 9s RULE", self.c_name), (f"{p.name} {vb(p, 'dump')} {n} card{'s' if n != 1 else ''}", self.c_text),
                         ("nobody may call bullshit", self.c_dim)]
         self.prompt = ""
         self.wait(1.4)

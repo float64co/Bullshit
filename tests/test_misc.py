@@ -85,4 +85,20 @@ def test_bad_args_rejected(args):
 
 def test_parser_defaults():
     a = build_parser().parse_args([])
-    assert a.decks == 1 and a.jokers == 0 and a.call_time == 2.0 and a.difficulty == "normal"
+    assert a.decks == 1 and a.jokers == 0 and a.call_time is None and not a.timed and a.difficulty == "normal"
+
+
+def test_manual_is_default_and_timed_opt_in(monkeypatch):
+    seen = {}
+
+    def fake(make_game, speed, intro, manual, call_time, mouse, observers):
+        seen.update(manual=manual, call_time=call_time)
+
+    monkeypatch.setattr("bullshit.tui.play_tui", fake)
+    cases = [([], True, 2.0), (["--timed"], False, 2.0), (["--call-time", "3"], False, 3.0),
+             (["--call-time", "0"], True, 2.0)]
+    for argv, manual, ct in cases:
+        main(["-u", "tui", "--no-stats"] + argv)
+        assert (seen["manual"], seen["call_time"]) == (manual, ct), argv
+    with pytest.raises(SystemExit):
+        main(["-u", "tui", "--manual"])

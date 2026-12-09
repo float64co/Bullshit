@@ -31,9 +31,9 @@ draw pile: the whole deck is dealt at the start.
 | `-d, --decks N` | shuffle N decks together (default always 1) |
 | `--jokers N` | add N wild jokers (`JK`) that count as whatever rank is claimed |
 | `--start-rank RANK` | rank claimed on the first turn (default A) |
-| `--five-nines` | on a 9s turn, a player with 5+ cards may play any five cards and nobody may call |
-| `--call-time SECS` | your window to call bullshit in the curses UI (min 1.5, default 2; 0 = manual stepping) |
-| `--manual` | start with manual stepping: each CPU play waits for you to call or pass |
+| `--five-nines` | on a 9s turn, a player may play any five cards and nobody may call. With fewer than five cards you can dump any number of them (even your last) the same way |
+| `--timed` | start with a timed call window instead of the default manual stepping |
+| `--call-time SECS` | length of that window (min 1.5, default 2); implies `--timed` |
 | `--theme default\|light\|mono`, `--no-color` | colours (also honours `NO_COLOR`) |
 | `--no-mouse`, `--no-intro`, `--fast` | curses UI behaviour |
 | `--stats`, `--no-stats` | show / don't record your stats (`~/.local/share/bullshit/stats.json`) |
@@ -44,7 +44,7 @@ draw pile: the whole deck is dealt at the start.
 Arrows/hjkl move, SPACE or a click selects, `r` selects all of the claimed rank (and
 jokers), ENTER or the PLAY button plays, `b` or the BULLSHIT! button calls,
 ENTER/space/PASS lets it slide, `H` shows recent plays and who called whom, `i` shows
-the players (personalities, calls, bluffs), `m` toggles manual stepping, `q` quits.
+the players (personalities, calls, bluffs), `m` toggles between manual stepping (the default: each CPU play waits for you to call or pass) and a timed call window, `q` quits.
 After a win you can play again with `y`.
 
 ## Develop

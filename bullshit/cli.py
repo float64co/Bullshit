@@ -104,8 +104,11 @@ class CLI:
             print("  " + "  ".join(f"{c('2', str(i + 1) + ':')}{card_str(x)}"
                                    for i, x in enumerate(me.hand)))
             free = game.free_turn
-            note = f"up to {MAX_PLAY} cards to claim as {rank}s" + (
-                ", or EXACTLY 5 for a free uncallable dump" if free else "")
+            if free and len(me.hand) < 5:
+                note = "any of your cards (free five-9s dump, uncallable)"
+            else:
+                note = f"up to {MAX_PLAY} cards to claim as {rank}s" + (
+                    ", or EXACTLY 5 for a free uncallable dump" if free else "")
             ans = self._input(f"Pick {note} > ")
             if ans in ("q", "quit"):
                 self._quit()
@@ -115,7 +118,7 @@ class CLI:
                 continue
             try:
                 idx = sorted({int(t) for t in ans.replace(",", " ").split()})
-                if not idx or len(idx) > game.max_play or (len(idx) == 5 and not free) or idx[0] < 1 \
+                if not idx or len(idx) > game.max_play or (len(idx) == 5 and not (free and len(me.hand) >= 5)) or idx[0] < 1 \
                         or idx[-1] > len(me.hand):
                     raise ValueError
             except ValueError:
@@ -146,7 +149,8 @@ class CLI:
 
     def on_free(self, game, play):
         p = play.player
-        print(c("33;1", f"{p.name} {vb(p, 'dump')} 5 cards under the five-9s rule — no calls allowed. "
+        n = len(play.cards)
+        print(c("33;1", f"{p.name} {vb(p, 'dump')} {n} card{'s' if n != 1 else ''} under the five-9s rule — no calls allowed. "
                         f"({len(p.hand)} left)"))
         self.pause(0.8)
 

@@ -153,12 +153,17 @@ class Game:
 
     @property
     def free_turn(self) -> bool:
-        """Five-9s rule: on a 9s turn, a player holding 5+ cards may dump any five, uncallable."""
-        return self.five_nines and self.rank == FREE_RANK and len(self.current.hand) >= FREE_PLAY
+        """Five-9s rule is live: on a 9s turn a player may dump cards uncallably (see is_free)."""
+        return self.five_nines and self.rank == FREE_RANK
+
+    def is_free(self, cards) -> bool:
+        """A 9s-turn play is free if it's exactly five cards, or if the player holds fewer
+        than five (then any number of their cards, even their last, is a free dump)."""
+        return self.free_turn and (len(cards) == FREE_PLAY or len(self.current.hand) < FREE_PLAY)
 
     @property
     def max_play(self) -> int:
-        return FREE_PLAY if self.free_turn else MAX_PLAY
+        return FREE_PLAY if self.free_turn and len(self.current.hand) >= FREE_PLAY else MAX_PLAY
 
     @property
     def current(self) -> Player:
@@ -182,8 +187,8 @@ class Game:
     def play(self, cards) -> Play:
         p = self.current
         cards = list(cards)
-        free = self.free_turn and len(cards) == FREE_PLAY
-        if not (free or 1 <= len(cards) <= MAX_PLAY):
+        free = self.is_free(cards)
+        if not cards or not (free or len(cards) <= MAX_PLAY):
             raise ValueError(f"play 1-{MAX_PLAY} cards")
         for c in cards:
             p.hand.remove(c)  # ValueError if not held
