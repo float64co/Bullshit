@@ -36,6 +36,8 @@ class TUI:
         self.c_info = p(81, curses.COLOR_CYAN)
         self.c_hot = p(201, curses.COLOR_MAGENTA) | curses.A_BOLD
         self.c_text = p(252)
+        curses.init_pair(200, 231 if curses.COLORS >= 256 else curses.COLOR_WHITE, curses.COLOR_BLACK)
+        self.c_title = curses.color_pair(200) | curses.A_BOLD
         self.c_call = p(51, curses.COLOR_CYAN) | curses.A_BOLD
         self.c_border = self.c_call
         self.pastels = [p(c, b) | curses.A_BOLD for c, b in (
@@ -65,7 +67,9 @@ class TUI:
             scr.refresh()
             return
         # title bar
-        put(scr, 0, 1, "♠ ♥ BULLSHIT! ♦ ♣", self.c_red)
+        put(scr, 0, 1, "♠ ♥ ", self.c_red)
+        put(scr, 0, 5, "BULLSHIT!", self.c_title)
+        put(scr, 0, 14, " ♦ ♣", self.c_red)
         claim = f"Claim: {RANKS[g.rank]}"
         put(scr, 0, w - len(claim) - 2, claim, self.c_good)
         if g.decks > 1:
