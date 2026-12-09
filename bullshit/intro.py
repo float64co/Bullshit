@@ -22,6 +22,22 @@ FAN = [("A", "♠"), ("A", "♥"), ("A", "♦"), ("A", "♣"), ("2", "♣")]
 FPS = 30
 
 
+THEME = "default"  # default | light | mono  (set by the CLI before curses starts)
+
+# readable stand-ins on light backgrounds for the bright-on-dark colours we use
+LIGHT_REMAP = {
+    231: 16, 255: 233, 252: 238, 250: 240, 249: 241, 245: 243, 244: 243, 243: 240, 238: 250,
+    235: 252, 229: 94, 226: 136, 220: 136, 214: 130, 208: 166, 190: 64, 154: 28, 118: 28,
+    82: 28, 81: 31, 51: 30, 159: 31, 195: 240, 117: 31, 157: 28, 151: 28, 223: 94, 218: 127,
+    216: 130, 183: 97, 203: 160, 201: 127,
+}
+
+
+def set_theme(name: str) -> None:
+    global THEME
+    THEME = name
+
+
 class Palette:
     """Lazy curses colour-pair allocator with 256-colour and 8-colour modes."""
 
@@ -30,6 +46,12 @@ class Palette:
         self.rich = curses.COLORS >= 256
 
     def __call__(self, rich_color: int, basic: int = curses.COLOR_WHITE) -> int:
+        if THEME == "mono":
+            return 0
+        if THEME == "light":
+            rich_color = LIGHT_REMAP.get(rich_color, rich_color)
+            if basic == curses.COLOR_WHITE:
+                basic = curses.COLOR_BLACK
         fg = rich_color if self.rich else basic
         if fg not in self.pairs:
             curses.init_pair(len(self.pairs) + 1, fg, -1)

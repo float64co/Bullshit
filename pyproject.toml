@@ -4,14 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bullshit"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Bullshit! (Cheat) card game with curses and CLI interfaces and CPU opponents"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ['windows-curses; sys_platform == "win32"']
+
+[project.optional-dependencies]
+dev = ["pytest"]
 
 [project.scripts]
 bullshit = "bullshit.__main__:main"
 
 [tool.setuptools]
 packages = ["bullshit"]
+
+[tool.setuptools.dynamic]
+version = {attr = "bullshit.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
