@@ -309,8 +309,8 @@ class TUI:
 
     def on_free(self, game, play):
         p = play.player
-        self.say(f"{p.name} dumps 5 cards — five-9s rule, no calls!  ({len(p.hand)} left)", self.c_hot)
-        self.overlay = [("FIVE 9s RULE", self.c_hot), (f"{p.name} dumps 5 cards", self.c_text),
+        self.say(f"{p.name} dumps 5 cards — five-9s rule, no calls!  ({len(p.hand)} left)", self.c_name)
+        self.overlay = [("FIVE 9s RULE", self.c_name), (f"{p.name} dumps 5 cards", self.c_text),
                         ("nobody may call bullshit", self.c_dim)]
         self.prompt = ""
         self.wait(1.4)
