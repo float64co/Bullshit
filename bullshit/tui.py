@@ -259,8 +259,8 @@ class TUI:
     def _draw_overlay(self, h, w):
         lines = [segs(l) for l in self.overlay]
         widths = [sum(len(t) for t, _ in l) for l in lines]
-        bw = min(w - 2, max(widths) + 6)
-        bh = len(lines) + 2
+        bw = min(w - 2, max(widths) + 8)
+        bh = len(lines) + 4
         y0, x0 = max(0, (h - bh) // 2), max(0, (w - bw) // 2)
         for r in range(bh):
             put(self.scr, y0 + r, x0, " " * bw)
@@ -272,7 +272,7 @@ class TUI:
         for i, (l, wd) in enumerate(zip(lines, widths)):
             x = x0 + (bw - wd) // 2
             for t, a in l:
-                put(self.scr, y0 + 1 + i, x, t, a)
+                put(self.scr, y0 + 2 + i, x, t, a)
                 x += len(t)
 
     # ---------- input ----------
