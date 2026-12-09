@@ -4,14 +4,6 @@
 
 The bluffing card game, with CPU opponents.
 
-## Install
-
-    pipx install git+https://github.com/float64co/Bullshit    # or: pip install .  (from a clone)
-    bullshit
-
-(`pipx install .` from a clone works too.) Requires Python 3.9+. Without installing,
-`python -m bullshit` works from the project directory.
-
 ## Play
 
     python -m bullshit                 # curses UI with animated intro, you + 3 CPUs
@@ -32,3 +24,11 @@ to step manually instead — each CPU play waits for you to call (`b`) or pass (
 
 `--five-nines` house rule: when the claimed rank is 9, a player with 5+ cards may play any five
 cards at once, and nobody may call bullshit that turn (1–4 cards play normally).
+
+## Install
+
+    pipx install git+https://github.com/float64co/Bullshit    # or: pip install .  (from a clone)
+    bullshit
+
+(`pipx install .` from a clone works too.) Requires Python 3.9+. Without installing,
+`python -m bullshit` works from the project directory.
