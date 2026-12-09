@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bullshit"
+version = "0.1.0"
+description = "Bullshit! (Cheat) card game with curses and CLI interfaces and CPU opponents"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ['windows-curses; sys_platform == "win32"']
+
+[project.scripts]
+bullshit = "bullshit.__main__:main"
+
+[tool.setuptools]
+packages = ["bullshit"]

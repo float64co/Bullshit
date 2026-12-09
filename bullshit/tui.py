@@ -68,6 +68,9 @@ class TUI:
         put(scr, 0, 1, "♠ ♥ BULLSHIT! ♦ ♣", self.c_red)
         claim = f"Claim: {RANKS[g.rank]}"
         put(scr, 0, w - len(claim) - 2, claim, self.c_good)
+        if g.decks > 1:
+            decks = f"{g.decks} decks  │  "
+            put(scr, 0, w - len(claim) - 2 - len(decks), decks, self.c_info)
         put(scr, 1, 0, "─" * w, self.c_dim)
 
         # opponents grid
