@@ -186,15 +186,17 @@ class TUI:
         if npile:
             layers = 1 + (npile > 4) + (npile > 10)
             for L in reversed(range(layers)):
-                put(scr, y + 1, 1 + L, "┌───┐", self.c_hot)
-                put(scr, y + 2, 1 + L, "│▒▒▒│", self.c_hot)
-                put(scr, y + 3, 1 + L, "└───┘", self.c_hot)
+                put(scr, y + 1, 1 + L, "┌───┐", self.c_text)
+                put(scr, y + 2, 1 + L, "│", self.c_text)
+                put(scr, y + 2, 2 + L, "▒▒▒", self.c_hot)
+                put(scr, y + 2, 5 + L, "│", self.c_text)
+                put(scr, y + 3, 1 + L, "└───┘", self.c_text)
         else:
             put(scr, y + 1, 1, "┌╌╌╌┐", self.c_dim)
             put(scr, y + 2, 1, "╎   ╎", self.c_dim)
             put(scr, y + 3, 1, "└╌╌╌┘", self.c_dim)
         tx = 10
-        put(scr, y + 1, tx, f"PILE: {npile} card{'s' if npile != 1 else ''}", self.c_hot)
+        put(scr, y + 1, tx, f"PILE: {npile} card{'s' if npile != 1 else ''}", self.c_card)
         lp = g.last_play
         if lp and npile:
             put(scr, y + 2, tx, f"last: {lp.player.name} claimed {lp.claim}", self.c_text)
